@@ -1,0 +1,354 @@
+{
+	"info": {
+		"_postman_id": "smartpark-api-collection",
+		"name": "SmartPark API",
+		"description": "API collection for SmartPark parking management system",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Parking Operations",
+			"item": [
+				{
+					"name": "1. Register Entry",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"licensePlate\": \"ABC123\",\n  \"requiresElectricCharger\": false\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/parking/entry",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"parking",
+								"entry"
+							]
+						},
+						"description": "Register vehicle entry to parking. System checks availability and creates a parking session."
+					},
+					"response": [
+						{
+							"name": "Success - Entry Admitted",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"licensePlate\": \"ABC123\",\n  \"requiresElectricCharger\": false\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/parking/entry",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"parking",
+										"entry"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n  \"admitted\": true,\n  \"message\": \"Entry registered successfully\"\n}"
+						}
+					]
+				},
+				{
+					"name": "1b. Register Entry (Electric)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"licensePlate\": \"XYZ789\",\n  \"requiresElectricCharger\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/parking/entry",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"parking",
+								"entry"
+							]
+						},
+						"description": "Register vehicle entry requiring electric charger spot."
+					},
+					"response": []
+				},
+				{
+					"name": "2. Occupy Spot",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"licensePlate\": \"ABC123\",\n  \"spotNumber\": 42\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/parking/occupy",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"parking",
+								"occupy"
+							]
+						},
+						"description": "Assign a specific parking spot to a vehicle. Called when vehicle finds a spot inside the facility."
+					},
+					"response": [
+						{
+							"name": "Success - Spot Occupied",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"licensePlate\": \"ABC123\",\n  \"spotNumber\": 42\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/parking/occupy",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"parking",
+										"occupy"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "plain",
+							"header": [],
+							"cookie": [],
+							"body": ""
+						}
+					]
+				},
+				{
+					"name": "2b. Occupy Electric Spot",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"licensePlate\": \"XYZ789\",\n  \"spotNumber\": 5\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/parking/occupy",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"parking",
+								"occupy"
+							]
+						},
+						"description": "Assign electric spot (1-20) to vehicle requiring electric charger."
+					},
+					"response": []
+				},
+				{
+					"name": "3. Register Exit",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/parking/exit/ABC123",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"parking",
+								"exit",
+								"ABC123"
+							]
+						},
+						"description": "Register vehicle exit. Calculates payment, releases spot, and returns summary."
+					},
+					"response": [
+						{
+							"name": "Success - Exit Summary",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/parking/exit/ABC123",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"parking",
+										"exit",
+										"ABC123"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n  \"licensePlate\": \"ABC123\",\n  \"entryDateTime\": \"2024-01-15T10:00:00\",\n  \"exitDateTime\": \"2024-01-15T14:30:00\",\n  \"duration\": \"4 hours 30 minutes\",\n  \"totalAmount\": 11.00,\n  \"electricChargeFee\": 0.00,\n  \"spotNumber\": 42\n}"
+						}
+					]
+				},
+				{
+					"name": "3b. Register Exit (Electric)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/parking/exit/XYZ789",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"parking",
+								"exit",
+								"XYZ789"
+							]
+						},
+						"description": "Register exit for vehicle that used electric charger. Includes €3.50 electric fee."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Testing & Monitoring",
+			"item": [
+				{
+					"name": "Get Availability",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/test/availability",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"test",
+								"availability"
+							]
+						},
+						"description": "Check current parking availability from Redis cache."
+					},
+					"response": [
+						{
+							"name": "Availability Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/test/availability",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"test",
+										"availability"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n  \"totalAvailable\": 100,\n  \"electricAvailable\": 20,\n  \"hasSpots\": true,\n  \"hasElectricSpots\": true\n}"
+						}
+					]
+				},
+				{
+					"name": "Test Occupy Spot",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/test/occupy/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"test",
+								"occupy",
+								"1"
+							]
+						},
+						"description": "Test endpoint to directly occupy a spot (bypasses entry registration)."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
